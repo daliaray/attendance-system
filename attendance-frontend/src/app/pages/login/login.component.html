@@ -1,0 +1,11 @@
+<div class="login-container">
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <h2>School Attendance System - Login</h2>
+    <label for="username">Username</label>
+    <input id="username" type="text" formControlName="username" />
+    <label for="password">Password</label>
+    <input id="password" type="password" formControlName="password" />
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <button type="submit">Log In</button>
+  </form>
+</div>

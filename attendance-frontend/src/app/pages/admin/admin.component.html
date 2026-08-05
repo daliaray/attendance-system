@@ -1,0 +1,49 @@
+<div class="admin-page">
+  <div class="header">
+    <h1>Overview</h1>
+    <button (click)="logout()">Log Out</button>
+  </div>
+
+  <div class="date-picker">
+    <label for="dateInput">Date:</label>
+    <input
+      id="dateInput"
+      type="date"
+      [value]="selectedDate"
+      (change)="onDateChange($event)"
+    />
+  </div>
+
+  <p *ngIf="loading">Loading...</p>
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <div *ngIf="summary && !loading" class="summary-card">
+    <div class="presence-row">
+      <span class="big-pct">{{ summary.presentPct }}%</span>
+      <span class="label">present today</span>
+      <span class="absent-label">{{ 100 - summary.presentPct }}% absent</span>
+    </div>
+    <div class="bar-track">
+      <div class="bar-fill" [style.width.%]="summary.presentPct"></div>
+    </div>
+  </div>
+
+  <div *ngIf="summary && !loading" class="stats-grid">
+    <div class="stat-card">
+      <p class="stat-label">Students</p>
+      <p class="stat-value">{{ summary.totalStudents }}</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Classes</p>
+      <p class="stat-value">{{ summary.totalClasses }}</p>
+    </div>
+    <div class="stat-card danger">
+      <p class="stat-label">Red this week</p>
+      <p class="stat-value">{{ summary.redCount }}</p>
+    </div>
+    <div class="stat-card warning">
+      <p class="stat-label">Orange this week</p>
+      <p class="stat-value">{{ summary.orangeCount }}</p>
+    </div>
+  </div>
+</div>
